@@ -1,5 +1,8 @@
 """Exact single-source shortest paths, grouped by query source.
 
+Queries sharing a source share one Dijkstra run, which stops as soon
+as every target asked from that source has been settled.
+
 Reads one case from /input/<id>.in and writes /output/<id>.out.
 Falls back to stdin/stdout when /input holds no case file.
 Edge weights are non-negative integers (possibly huge); answers are
@@ -43,6 +46,7 @@ def solve_case(data: bytes) -> str:
         else:
             group.add(t)
 
+    # One Dijkstra run per distinct source, never one per query.
     answers = {}
     for source, targets in by_source.items():
         remaining = set(targets)
